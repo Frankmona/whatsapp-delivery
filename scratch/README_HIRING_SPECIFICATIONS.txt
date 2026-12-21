@@ -2,6 +2,7 @@
 FM XPRESS — OFFICIAL DISPATCH RIDER HIRING FLYER SPECIFICATIONS
 ========================================================================
 Role:               Dispatch Rider (Motorcycle Courier)
+Compensation:       ₦70,000/month base + ₦300 commission per successful delivery (reviewed after 3 months)
 Base Station:       Kubwa, Abuja, Nigeria
 Company:            FM XPRESS Dispatch & Logistics
 Primary WhatsApp:   0703 785 8093 (Recruitment & Application Desk)
