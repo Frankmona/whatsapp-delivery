@@ -119,9 +119,10 @@
             <!-- Scene Jump Shortcuts -->
             <div class="flex items-center gap-1 text-[11px]">
               <button onclick="seekTo(0)" class="px-2 py-1 rounded bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition">1: Intro</button>
-              <button onclick="seekTo(6)" class="px-2 py-1 rounded bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition">2: Chat</button>
-              <button onclick="seekTo(12)" class="px-2 py-1 rounded bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition">3: Radar</button>
-              <button onclick="seekTo(25)" class="px-2 py-1 rounded bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition">4: CTA</button>
+              <button onclick="seekTo(6.2)" class="px-2 py-1 rounded bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition">2: Handoff</button>
+              <button onclick="seekTo(12.7)" class="px-2 py-1 rounded bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition">3: Radar</button>
+              <button onclick="seekTo(19.7)" class="px-2 py-1 rounded bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition">4: Smile</button>
+              <button onclick="seekTo(25.7)" class="px-2 py-1 rounded bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition">5: CTA</button>
             </div>
           </div>
         </div>
@@ -142,40 +143,40 @@
             <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-900/80 border border-slate-800/80">
               <span class="w-6 h-6 rounded-lg bg-emerald-500/10 text-emerald-400 font-bold flex items-center justify-center shrink-0">1</span>
               <div>
-                <p class="font-bold text-white">0s–6s: Abuja Launch & Hook</p>
-                <p class="text-slate-400 text-[11px]">3D FM XPRESS logo, motorcycle fleet, and "No App Required" banner.</p>
+                <p class="font-bold text-white">0s–6s: Abuja Rider Hook</p>
+                <p class="text-slate-400 text-[11px]">Cinematic zoom on your FM XPRESS Abuja rider &amp; bike with "Book 100% on WhatsApp" hook.</p>
               </div>
             </div>
 
             <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-900/80 border border-slate-800/80">
               <span class="w-6 h-6 rounded-lg bg-sky-500/10 text-sky-400 font-bold flex items-center justify-center shrink-0">2</span>
               <div>
-                <p class="font-bold text-white">6s–12s: 15-Second WhatsApp Booking</p>
-                <p class="text-slate-400 text-[11px]">Simulated live WhatsApp chat booking with distance & instant transparent price.</p>
+                <p class="font-bold text-white">6s–12.5s: Vendor Handoff + WhatsApp Bot</p>
+                <p class="text-slate-400 text-[11px]">Real Abuja shop owner handing parcel to FM XPRESS rider with floating live WhatsApp quote overlay.</p>
               </div>
             </div>
 
             <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-900/80 border border-slate-800/80">
               <span class="w-6 h-6 rounded-lg bg-teal-500/10 text-teal-400 font-bold flex items-center justify-center shrink-0">3</span>
               <div>
-                <p class="font-bold text-white">12s–20s: Live Satellite Hardware GPS Radar</p>
-                <p class="text-slate-400 text-[11px]">Showcases the live motorcycle radar map in Kubwa with animated radar sweeps & speed.</p>
+                <p class="font-bold text-white">12.5s–19.5s: Live Satellite GPS Radar</p>
+                <p class="text-slate-400 text-[11px]">Sweeping sonar radar with Kubwa street readout, speed HUD &amp; "Track Like Bolt" callout.</p>
               </div>
             </div>
 
             <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-900/80 border border-slate-800/80">
               <span class="w-6 h-6 rounded-lg bg-amber-500/10 text-amber-400 font-bold flex items-center justify-center shrink-0">4</span>
               <div>
-                <p class="font-bold text-white">20s–25s: Security & Dispatch Cargo Boxes</p>
-                <p class="text-slate-400 text-[11px]">Features verified riders and the heavy-duty branded cargo dispatch boxes.</p>
+                <p class="font-bold text-white">19.5s–25.5s: Doorstep Customer Smile</p>
+                <p class="text-slate-400 text-[11px]">Happy Abuja customer receiving parcel at their estate gate with animated trust badges.</p>
               </div>
             </div>
 
             <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-900/80 border border-slate-800/80">
               <span class="w-6 h-6 rounded-lg bg-rose-500/10 text-rose-400 font-bold flex items-center justify-center shrink-0">5</span>
               <div>
-                <p class="font-bold text-white">25s–32s: High-Conversion WhatsApp CTA</p>
-                <p class="text-slate-400 text-[11px]">Prominent <strong>0903 686 9830</strong> phone badge, website link, and launch call-out.</p>
+                <p class="font-bold text-white">25.5s–32s: High-Conversion WhatsApp CTA</p>
+                <p class="text-slate-400 text-[11px]">FM XPRESS fleet backdrop with <strong>0903 686 9830</strong>, Abuja coverage &amp; website link.</p>
               </div>
             </div>
           </div>
@@ -257,16 +258,27 @@
     let isRecording = false;
     let audioEnabled = true;
 
-    // Load Image Assets
+    // Load Real-Person & Fleet Image Assets
     const assets = {
+      hiringCourier: new Image(),
+      boutiqueHandoff: new Image(),
+      customerDelivery: new Image(),
       threeBikes: new Image(),
       boxMockup: new Image(),
       badgeLogo: new Image()
     };
 
+    assets.hiringCourier.src = '/images/fmxpress_hiring_courier.jpg';
+    assets.boutiqueHandoff.src = '/images/fmxpress_boutique_handoff.jpg';
+    assets.customerDelivery.src = '/images/fmxpress_customer_delivery.jpg';
     assets.threeBikes.src = '/images/fmxpress_three_bikes.jpg';
     assets.boxMockup.src = '/images/fmxpress_box_mockup_preview.png';
     assets.badgeLogo.src = '/images/fmxpress_badge_emblem.png';
+
+    // Re-render frame 0 as soon as images finish loading
+    Object.values(assets).forEach(img => {
+      img.onload = () => { if (!isPlaying) renderFrame(currentTime); };
+    });
 
     // Fallback if logo fails
     assets.badgeLogo.onerror = () => {
@@ -363,280 +375,342 @@
       ctx.globalAlpha = 1.0;
     }
 
-    // --- High-Quality 1080x1920 Frame Renderer ---
+    // --- Animation & Reels Helpers ---
+    function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+    function easeOutCubic(x) { return 1 - Math.pow(1 - clamp01(x), 3); }
+    function easeOutBack(x) {
+      const t = clamp01(x);
+      const c1 = 1.70158, c3 = c1 + 1;
+      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+    }
+
+    // Draws an image full-bleed (object-cover) with cinematic Ken Burns zoom & pan
+    function drawCoverKenBurns(img, zoomStart, zoomEnd, panXStart, panXEnd, panYStart, panYEnd, progress, alpha = 1.0) {
+      if (!img || !img.complete || img.naturalWidth === 0) return;
+      const w = 1080, h = 1920;
+      const p = clamp01(progress);
+      const zoom = zoomStart + (zoomEnd - zoomStart) * p;
+      const panX = panXStart + (panXEnd - panXStart) * p;
+      const panY = panYStart + (panYEnd - panYStart) * p;
+
+      const imgRatio = img.naturalWidth / img.naturalHeight;
+      const canvasRatio = w / h;
+      let baseW, baseH;
+      if (imgRatio > canvasRatio) {
+        baseH = h;
+        baseW = h * imgRatio;
+      } else {
+        baseW = w;
+        baseH = w / imgRatio;
+      }
+
+      const drawW = baseW * zoom;
+      const drawH = baseH * zoom;
+      const x = (w - drawW) / 2 + panX;
+      const y = (h - drawH) / 2 + panY;
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(img, x, y, drawW, drawH);
+      ctx.restore();
+    }
+
+    function drawScrim(topAlpha = 0.55, midAlpha = 0.25, botAlpha = 0.92) {
+      const g = ctx.createLinearGradient(0, 0, 0, 1920);
+      g.addColorStop(0, `rgba(2, 6, 23, ${topAlpha})`);
+      g.addColorStop(0.45, `rgba(2, 6, 23, ${midAlpha})`);
+      g.addColorStop(0.75, `rgba(2, 6, 23, ${Math.min(0.95, botAlpha * 0.85)})`);
+      g.addColorStop(1, `rgba(2, 6, 23, ${botAlpha})`);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 1080, 1920);
+    }
+
+    function drawGlassCard(x, y, w, h, radius = 32, border = 'rgba(255,255,255,0.16)', bg = 'rgba(2, 6, 23, 0.72)') {
+      ctx.save();
+      ctx.fillStyle = bg;
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, radius);
+      ctx.fill();
+      ctx.strokeStyle = border;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // --- High-Quality 1080x1920 AI-Reel Frame Renderer ---
     function renderFrame(time) {
       const w = 1080;
       const h = 1920;
 
-      // Base Background (Deep Space / Stealth Slate)
       ctx.fillStyle = '#020617';
       ctx.fillRect(0, 0, w, h);
 
-      // Ambient Glow Gradient
-      const grad = ctx.createRadialGradient(w/2, h/2, 100, w/2, h/2, 900);
-      grad.addColorStop(0, 'rgba(16, 185, 129, 0.12)');
-      grad.addColorStop(0.5, 'rgba(2, 132, 199, 0.08)');
-      grad.addColorStop(1, 'rgba(2, 6, 23, 0.95)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
+      // Scene timings with smooth 0.45s crossfades
+      if (time < 6.0) {
+        const fadeOut = time > 5.55 ? 1 - (time - 5.55) / 0.45 : 1;
+        renderScene1(time, fadeOut);
+        if (time > 5.55) renderScene2(time - 6.0, (time - 5.55) / 0.45);
+      } else if (time < 12.5) {
+        const fadeOut = time > 12.05 ? 1 - (time - 12.05) / 0.45 : 1;
+        renderScene2(time - 6.0, fadeOut);
+        if (time > 12.05) renderScene3(time - 12.5, (time - 12.05) / 0.45);
+      } else if (time < 19.5) {
+        const fadeOut = time > 19.05 ? 1 - (time - 19.05) / 0.45 : 1;
+        renderScene3(time - 12.5, fadeOut);
+        if (time > 19.05) renderScene4(time - 19.5, (time - 19.05) / 0.45);
+      } else if (time < 25.5) {
+        const fadeOut = time > 25.05 ? 1 - (time - 25.05) / 0.45 : 1;
+        renderScene4(time - 19.5, fadeOut);
+        if (time > 25.05) renderScene5(time - 25.5, (time - 25.05) / 0.45);
+      } else {
+        renderScene5(time - 25.5, 1.0);
+      }
 
+      // Subtle floating emerald energy particles
       updateAndDrawParticles();
 
-      // Top Persistent Header (FM XPRESS Logo & Badge)
+      // Top Persistent Header (FM XPRESS Logo & Live Badge)
       renderTopHeader(time);
 
-      // SCENE 1 (0.0s – 6.0s): The Hook & Fleet Launch
-      if (time >= 0 && time < 6.0) {
-        renderScene1(time);
-      }
-      // SCENE 2 (6.0s – 12.0s): 15-Second WhatsApp Booking Simulation
-      else if (time >= 6.0 && time < 12.0) {
-        renderScene2(time - 6.0);
-      }
-      // SCENE 3 (12.0s – 20.0s): Live Satellite Hardware GPS Radar
-      else if (time >= 12.0 && time < 20.0) {
-        renderScene3(time - 12.0);
-      }
-      // SCENE 4 (20.0s – 25.5s): Verified Riders & Dispatch Cargo Boxes
-      else if (time >= 20.0 && time < 25.5) {
-        renderScene4(time - 20.0);
-      }
-      // SCENE 5 (25.5s – 32.0s): Grand Call To Action
-      else {
-        renderScene5(time - 25.5);
-      }
-
       // Bottom Progress Line inside the video
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
-      ctx.fillRect(40, h - 50, w - 80, 8);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
+      ctx.fillRect(48, h - 46, w - 96, 8);
       ctx.fillStyle = '#10b981';
-      ctx.fillRect(40, h - 50, (w - 80) * (time / DURATION), 8);
+      ctx.beginPath();
+      ctx.roundRect(48, h - 46, (w - 96) * clamp01(time / DURATION), 8, 4);
+      ctx.fill();
     }
 
     // Header Element
     function renderTopHeader(time) {
       ctx.save();
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.7)';
-      ctx.fillRect(60, 80, 960, 110);
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(60, 80, 960, 110);
+      drawGlassCard(56, 76, 968, 108, 28, 'rgba(16, 185, 129, 0.3)', 'rgba(2, 6, 23, 0.78)');
 
-      // FM XPRESS Logo text
-      ctx.fillStyle = '#10b981';
-      ctx.font = '900 42px "Space Grotesk", sans-serif';
-      ctx.fillText('FM XPRESS', 100, 150);
-
-      ctx.fillStyle = '#f8fafc';
-      ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('DISPATCH & LOGISTICS', 360, 150);
-
-      // Status Pill
-      ctx.fillStyle = 'rgba(16, 185, 129, 0.2)';
-      ctx.fillRect(820, 110, 160, 50);
-      ctx.fillStyle = '#34d399';
-      ctx.font = '800 20px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('⚡ ABUJA', 860, 142);
-      ctx.restore();
-    }
-
-    // SCENE 1: The Hook
-    function renderScene1(t) {
-      const progress = t / 6.0;
-
-      ctx.save();
-      ctx.textAlign = 'center';
-
-      // Animated Headline
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '900 68px "Space Grotesk", sans-serif';
-      ctx.fillText("ABUJA'S FASTEST", 540, 360);
-      ctx.fillStyle = '#10b981';
-      ctx.fillText("MOTORCYCLE DISPATCH", 540, 445);
-
-      // Pill: No app downloads
-      ctx.fillStyle = 'rgba(2, 132, 199, 0.15)';
-      ctx.fillRect(220, 490, 640, 64);
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.4)';
-      ctx.strokeRect(220, 490, 640, 64);
-      ctx.fillStyle = '#38bdf8';
-      ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText("🚀 BOOK 100% ON WHATSAPP", 540, 532);
-
-      // Fleet Image Showcase
-      const imgY = 600;
-      const imgW = 920;
-      const imgH = 680;
-      ctx.save();
-      ctx.beginPath();
-      ctx.roundRect(80, imgY, imgW, imgH, 36);
-      ctx.clip();
-      if (assets.threeBikes.complete && assets.threeBikes.naturalWidth > 0) {
-        ctx.drawImage(assets.threeBikes, 80, imgY, imgW, imgH);
-      } else {
-        ctx.fillStyle = '#1e293b';
-        ctx.fillRect(80, imgY, imgW, imgH);
+      // Mini emblem icon
+      if (assets.badgeLogo.complete && assets.badgeLogo.naturalWidth > 0) {
+        ctx.drawImage(assets.badgeLogo, 84, 96, 68, 68);
       }
-      ctx.restore();
 
-      // Border around photo
-      ctx.strokeStyle = '#10b981';
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.roundRect(80, imgY, imgW, imgH, 36);
-      ctx.stroke();
-
-      // Badge over fleet photo
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
-      ctx.fillRect(140, 1200, 800, 100);
       ctx.fillStyle = '#10b981';
-      ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText("🏍️ Brand New Fleet • Patrolling Kubwa & Abuja", 540, 1262);
-
-      // Subtext
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '500 32px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText("No apps to download. No registrations.", 540, 1420);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '700 36px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText("Simply message us on WhatsApp to dispatch.", 540, 1480);
-
-      ctx.restore();
-    }
-
-    // SCENE 2: 15-Second WhatsApp Booking Simulation
-    function renderScene2(t) {
-      ctx.save();
-      ctx.textAlign = 'center';
-
-      // Title
-      ctx.fillStyle = '#22c55e';
-      ctx.font = '900 64px "Space Grotesk", sans-serif';
-      ctx.fillText("BOOK IN 15 SECONDS", 540, 350);
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '600 32px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText("Smart WhatsApp automated booking assistant", 540, 415);
-
-      // WhatsApp Chat Mockup Container
-      const chatX = 80;
-      const chatY = 480;
-      const chatW = 920;
-      const chatH = 1000;
-
-      ctx.fillStyle = '#0b141a'; // WhatsApp dark background
-      ctx.beginPath();
-      ctx.roundRect(chatX, chatY, chatW, chatH, 36);
-      ctx.fill();
-      ctx.strokeStyle = '#22c55e';
-      ctx.lineWidth = 3;
-      ctx.stroke();
-
-      // Chat Header
-      ctx.fillStyle = '#1f2c34';
-      ctx.fillRect(chatX, chatY, chatW, 110);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
+      ctx.font = '900 40px "Space Grotesk", sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText("💬 FM XPRESS WhatsApp Dispatch", chatX + 40, chatY + 70);
+      ctx.fillText('FM', 170, 142);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('XPRESS', 240, 142);
 
-      // Bubble 1 (User sends "Hi")
-      if (t > 0.4) {
-        ctx.fillStyle = '#005c4b'; // User bubble
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('ABUJA DISPATCH', 425, 138);
+
+      // Pulsing ABUJA LIVE Pill
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
+      ctx.beginPath();
+      ctx.roundRect(790, 103, 206, 54, 18);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(52, 211, 153, 0.5)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#34d399';
+      ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('⚡ LIVE NOW', 893, 138);
+      ctx.restore();
+    }
+
+    // SCENE 1 (0–6s): Full-bleed Abuja FM XPRESS Rider Hook
+    function renderScene1(t, sceneAlpha = 1) {
+      const p = clamp01(t / 6.0);
+      ctx.save();
+      ctx.globalAlpha = clamp01(sceneAlpha);
+
+      // Full-bleed real FM XPRESS rider & green bike in Abuja with Ken Burns zoom-in
+      drawCoverKenBurns(assets.hiringCourier, 1.04, 1.15, 25, -35, 0, -25, p, 1);
+      drawScrim(0.55, 0.12, 0.94);
+
+      // Kinetic Reel Caption at Bottom
+      const slide = easeOutCubic(t / 0.65);
+      const yOff = (1 - slide) * 60;
+
+      ctx.textAlign = 'center';
+
+      // Hook Pill
+      const pillPop = easeOutBack((t - 0.25) / 0.45);
+      if (pillPop > 0) {
+        ctx.save();
+        ctx.translate(540, 1280 + yOff);
+        ctx.scale(pillPop, pillPop);
+        ctx.fillStyle = '#10b981';
         ctx.beginPath();
-        ctx.roundRect(chatX + 380, chatY + 160, 500, 110, 24);
+        ctx.roundRect(-270, -34, 540, 68, 34);
         ctx.fill();
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '600 28px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText("Hi, I want to send a package", chatX + 410, chatY + 225);
+        ctx.fillStyle = '#020617';
+        ctx.font = '900 28px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('🚀 NO APP DOWNLOAD NEEDED', 0, 10);
+        ctx.restore();
       }
 
-      // Bubble 2 (Bot replies instant estimate)
-      if (t > 1.8) {
-        ctx.fillStyle = '#202c33'; // Bot bubble
-        ctx.beginPath();
-        ctx.roundRect(chatX + 40, chatY + 310, 680, 220, 24);
-        ctx.fill();
-        ctx.fillStyle = '#22c55e';
-        ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText("FM XPRESS BOT:", chatX + 70, chatY + 360);
-        ctx.fillStyle = '#e9edef';
-        ctx.font = '500 26px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText("📍 Pickup: Kubwa General Hospital", chatX + 70, chatY + 410);
-        ctx.fillText("🏁 Delivery: Wuse 2, Abuja", chatX + 70, chatY + 455);
-        ctx.fillStyle = '#38bdf8';
-        ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText("Road Distance: 18.2 km • Price: ₦2,200", chatX + 70, chatY + 500);
-      }
+      // Main Kinetic Headline
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 76px "Space Grotesk", sans-serif';
+      ctx.fillText("ABUJA'S FASTEST", 540, 1410 + yOff);
+      ctx.fillStyle = '#34d399';
+      ctx.font = '900 72px "Space Grotesk", sans-serif';
+      ctx.fillText('BIKE DISPATCH', 540, 1495 + yOff);
 
-      // Bubble 3 (Instant Dispatch Button)
-      if (t > 3.2) {
+      // Glass Subcard
+      drawGlassCard(88, 1555 + yOff, 904, 185, 30, 'rgba(16, 185, 129, 0.45)', 'rgba(2, 6, 23, 0.82)');
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '800 34px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('💬 Book in 15 Seconds on WhatsApp', 540, 1630 + yOff);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 27px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Instant Price • Verified Riders • Live GPS Radar', 540, 1692 + yOff);
+
+      ctx.restore();
+    }
+
+    // SCENE 2 (6–12.5s): Real Abuja Boutique Handoff + Floating WhatsApp Chat
+    function renderScene2(t, sceneAlpha = 1) {
+      const p = clamp01(t / 6.5);
+      ctx.save();
+      ctx.globalAlpha = clamp01(sceneAlpha);
+
+      // Full-bleed golden-hour boutique vendor handing parcel to FM XPRESS rider
+      drawCoverKenBurns(assets.boutiqueHandoff, 1.0, 1.1, 0, -20, 0, -30, p, 1);
+      drawScrim(0.55, 0.15, 0.94);
+
+      // Top Reel Caption Tag
+      const headSlide = easeOutCubic(t / 0.5);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#22c55e';
+      ctx.font = '900 58px "Space Grotesk", sans-serif';
+      ctx.fillText('BUILT FOR VENDORS & YOU', 540, 290 + (1 - headSlide) * 30);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Instant pickup straight from your shop or doorstep', 540, 345 + (1 - headSlide) * 30);
+
+      // Translucent Floating WhatsApp Booking Overlay (lower half so faces stay 100% clear!)
+      const chatX = 76;
+      const chatY = 1130;
+      const chatW = 928;
+      const chatH = 650;
+
+      drawGlassCard(chatX, chatY, chatW, chatH, 34, 'rgba(34, 197, 94, 0.55)', 'rgba(11, 20, 26, 0.88)');
+
+      // Chat Bar Header
+      ctx.fillStyle = 'rgba(31, 44, 52, 0.95)';
+      ctx.beginPath();
+      ctx.roundRect(chatX, chatY, chatW, 92, [34, 34, 0, 0]);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('💬 FM XPRESS • WhatsApp Booking Bot', chatX + 36, chatY + 57);
+
+      // Bubble 1
+      if (t > 0.35) {
+        const b1 = easeOutCubic((t - 0.35) / 0.35);
+        ctx.save();
+        ctx.globalAlpha *= b1;
         ctx.fillStyle = '#005c4b';
         ctx.beginPath();
-        ctx.roundRect(chatX + 340, chatY + 570, 540, 130, 24);
+        ctx.roundRect(chatX + 380, chatY + 122, 510, 86, 22);
         ctx.fill();
         ctx.fillStyle = '#ffffff';
-        ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText("✅ Proceed & Dispatch Rider", chatX + 380, chatY + 645);
+        ctx.font = '700 27px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('Hi, I need a rider from Kubwa 📦', chatX + 412, chatY + 175);
+        ctx.restore();
       }
 
-      // Rider confirmation banner inside chat
-      if (t > 4.2) {
-        ctx.fillStyle = 'rgba(16, 185, 129, 0.2)';
+      // Bubble 2
+      if (t > 1.35) {
+        const b2 = easeOutCubic((t - 1.35) / 0.35);
+        ctx.save();
+        ctx.globalAlpha *= b2;
+        ctx.fillStyle = '#202c33';
         ctx.beginPath();
-        ctx.roundRect(chatX + 60, chatY + 740, 800, 180, 24);
+        ctx.roundRect(chatX + 36, chatY + 232, 720, 178, 22);
+        ctx.fill();
+        ctx.fillStyle = '#22c55e';
+        ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('FM XPRESS INSTANT QUOTE:', chatX + 66, chatY + 276);
+        ctx.fillStyle = '#f1f5f9';
+        ctx.font = '600 26px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('📍 Kubwa  ➔  Wuse 2 (18.2 km)', chatX + 66, chatY + 324);
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = '900 30px "Space Grotesk", sans-serif';
+        ctx.fillText('Transparent Rate • Pay via Paystack', chatX + 66, chatY + 378);
+        ctx.restore();
+      }
+
+      // Bubble 3: Rider Dispatched Pop
+      if (t > 2.6) {
+        const b3 = easeOutBack((t - 2.6) / 0.45);
+        ctx.save();
+        ctx.translate(540, chatY + 520);
+        ctx.scale(b3, b3);
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.25)';
+        ctx.beginPath();
+        ctx.roundRect(-410, -76, 820, 152, 24);
         ctx.fill();
         ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 3;
         ctx.stroke();
 
-        ctx.fillStyle = '#10b981';
-        ctx.font = '900 32px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText("🚀 RIDER ASSIGNED IN 2 MINUTES!", chatX + 100, chatY + 805);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#34d399';
+        ctx.font = '900 32px "Space Grotesk", sans-serif';
+        ctx.fillText('🚀 RIDER ASSIGNED IN MINUTES!', 0, -14);
         ctx.fillStyle = '#f8fafc';
-        ctx.font = '600 26px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText("Live GPS tracking link sent directly to chat.", chatX + 100, chatY + 860);
+        ctx.font = '600 25px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('Live GPS tracking link sent straight to your chat', 0, 36);
+        ctx.restore();
       }
-
-      // Bottom Callout
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#38bdf8';
-      ctx.font = '800 34px "Space Grotesk", sans-serif';
-      ctx.fillText("Transparent Road Rates • Zero Hidden Surcharges", 540, 1560);
 
       ctx.restore();
     }
 
-    // SCENE 3: Live Satellite Hardware GPS Radar
-    function renderScene3(t) {
+    // SCENE 3 (12.5–19.5s): Live Satellite Hardware GPS Radar
+    function renderScene3(t, sceneAlpha = 1) {
       ctx.save();
-      ctx.textAlign = 'center';
+      ctx.globalAlpha = clamp01(sceneAlpha);
 
-      // Header Title
+      // Subtle dark fleet background behind radar for texture
+      drawCoverKenBurns(assets.threeBikes, 1.05, 1.12, 0, 0, 0, 0, clamp01(t / 7.0), 0.18);
+      drawScrim(0.85, 0.78, 0.96);
+
+      ctx.textAlign = 'center';
       ctx.fillStyle = '#38bdf8';
-      ctx.font = '900 60px "Space Grotesk", sans-serif';
-      ctx.fillText("LIVE SATELLITE RADAR", 540, 340);
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '600 30px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText("Hardware GPS telemetry tracked directly from bike", 540, 405);
+      ctx.font = '900 62px "Space Grotesk", sans-serif';
+      ctx.fillText('LIVE SATELLITE RADAR', 540, 295);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '600 28px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Real-time hardware GPS straight from the bike', 540, 352);
 
       // Radar Screen Box
       const radX = 80;
-      const radY = 460;
+      const radY = 415;
       const radW = 920;
       const radH = 920;
       const cx = radX + radW / 2;
       const cy = radY + radH / 2;
 
-      ctx.fillStyle = '#06101e'; // Dark radar screen
-      ctx.beginPath();
-      ctx.roundRect(radX, radY, radW, radH, 40);
-      ctx.fill();
-      ctx.strokeStyle = '#0284c7';
-      ctx.lineWidth = 3;
-      ctx.stroke();
+      drawGlassCard(radX, radY, radW, radH, 42, 'rgba(56, 189, 248, 0.65)', 'rgba(6, 16, 30, 0.92)');
 
-      // Radar Concentric Circles
+      // Street Grid Lines (Subtle Abuja road feel)
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+      ctx.lineWidth = 2;
+      for (let gx = radX + 115; gx < radX + radW; gx += 115) {
+        ctx.beginPath(); ctx.moveTo(gx, radY + 20); ctx.lineTo(gx, radY + radH - 20); ctx.stroke();
+      }
+      for (let gy = radY + 115; gy < radY + radH; gy += 115) {
+        ctx.beginPath(); ctx.moveTo(radX + 20, gy); ctx.lineTo(radX + radW - 20, gy); ctx.stroke();
+      }
+
+      // Concentric Radar Rings
       [140, 260, 380].forEach(r => {
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.2)';
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
@@ -646,166 +720,141 @@
       // Crosshairs
       ctx.strokeStyle = 'rgba(56, 189, 248, 0.2)';
       ctx.beginPath();
-      ctx.moveTo(cx - 380, cy);
-      ctx.lineTo(cx + 380, cy);
-      ctx.moveTo(cx, cy - 380);
-      ctx.lineTo(cx, cy + 380);
+      ctx.moveTo(cx - 380, cy); ctx.lineTo(cx + 380, cy);
+      ctx.moveTo(cx, cy - 380); ctx.lineTo(cx, cy + 380);
       ctx.stroke();
 
-      // Sweeping Radar Line
-      const angle = (t * 2.2) % (Math.PI * 2);
+      // Sweeping Sonar Beam
+      const angle = (t * 2.4) % (Math.PI * 2);
       ctx.save();
       ctx.beginPath();
       ctx.moveTo(cx, cy);
-      ctx.arc(cx, cy, 380, angle - 0.4, angle);
+      ctx.arc(cx, cy, 380, angle - 0.45, angle);
       ctx.closePath();
-      ctx.fillStyle = 'rgba(16, 185, 129, 0.25)';
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.28)';
       ctx.fill();
 
       ctx.strokeStyle = '#10b981';
-      ctx.lineWidth = 3;
+      ctx.lineWidth = 4;
       ctx.beginPath();
       ctx.moveTo(cx, cy);
       ctx.lineTo(cx + Math.cos(angle) * 380, cy + Math.sin(angle) * 380);
       ctx.stroke();
       ctx.restore();
 
-      // Pulsing Motorcycle Blip (at Kubwa coordinates)
-      const bikeX = cx + 80;
-      const bikeY = cy - 60;
-      const pulseSize = (Math.sin(t * 5) + 1) * 25 + 20;
+      // Moving Motorcycle Blip along route
+      const bikeX = cx - 40 + Math.sin(t * 0.9) * 110;
+      const bikeY = cy + 30 - Math.cos(t * 0.7) * 80;
+      const pulseSize = (Math.sin(t * 5) + 1) * 24 + 26;
 
-      ctx.fillStyle = 'rgba(16, 185, 129, 0.3)';
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.35)';
       ctx.beginPath();
       ctx.arc(bikeX, bikeY, pulseSize, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.fillStyle = '#090d16';
       ctx.beginPath();
-      ctx.arc(bikeX, bikeY, 34, 0, Math.PI * 2);
+      ctx.arc(bikeX, bikeY, 36, 0, Math.PI * 2);
       ctx.fill();
       ctx.strokeStyle = '#10b981';
       ctx.lineWidth = 4;
       ctx.stroke();
 
-      ctx.font = '36px sans-serif';
-      ctx.fillText('🏍️', bikeX, bikeY + 12);
+      ctx.font = '38px sans-serif';
+      ctx.fillText('🏍️', bikeX, bikeY + 13);
 
-      // Target Label
-      ctx.fillStyle = '#10b981';
-      ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('FM XPRESS BIKE 1', bikeX + 130, bikeY - 20);
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('KUBWA • 42 KM/H', bikeX + 130, bikeY + 10);
-
-      // HUD Telemetry Badges
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
-      ctx.beginPath();
-      ctx.roundRect(radX + 30, radY + 30, 360, 100, 20);
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
-      ctx.stroke();
-
+      // Floating Street HUD inside Radar
+      drawGlassCard(radX + 32, radY + 32, 500, 108, 22, 'rgba(56, 189, 248, 0.35)', 'rgba(15, 23, 42, 0.92)');
       ctx.textAlign = 'left';
       ctx.fillStyle = '#38bdf8';
-      ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('🛰️ SATELLITE GPS ACTIVE', radX + 50, radY + 70);
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('Fix: 4s telemetry refresh', radX + 50, radY + 105);
+      ctx.font = '800 20px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('📍 CURRENT ROAD (LIVE):', radX + 56, radY + 70);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 25px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Gado Nasko Way, Kubwa', radX + 56, radY + 112);
 
-      // Speed Badge
+      // Speed HUD
+      drawGlassCard(radX + radW - 268, radY + 32, 236, 108, 22, 'rgba(16, 185, 129, 0.5)', 'rgba(15, 23, 42, 0.92)');
       ctx.textAlign = 'center';
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
-      ctx.beginPath();
-      ctx.roundRect(radX + radW - 270, radY + 30, 240, 100, 20);
-      ctx.fill();
-      ctx.strokeStyle = '#10b981';
-      ctx.stroke();
-
       ctx.fillStyle = '#10b981';
       ctx.font = '900 36px "Space Grotesk", sans-serif';
-      ctx.fillText('42 KM/H', radX + radW - 150, radY + 75);
-      ctx.fillStyle = '#64748b';
-      ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('ENGINE RUNNING', radX + radW - 150, radY + 105);
+      const dynSpeed = Math.round(38 + Math.sin(t * 2.2) * 6);
+      ctx.fillText(`${dynSpeed} KM/H`, radX + radW - 150, radY + 80);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '700 17px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('IN TRANSIT', radX + radW - 150, radY + 112);
 
-      // Footer callout
+      // Bottom Callout Card
+      drawGlassCard(88, 1400, 904, 175, 28, 'rgba(56, 189, 248, 0.4)', 'rgba(15, 23, 42, 0.85)');
       ctx.fillStyle = '#ffffff';
-      ctx.font = '800 36px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText("Track your rider live on map just like Bolt!", 540, 1480);
-      ctx.fillStyle = '#10b981';
-      ctx.font = '600 28px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText("Never guess where your parcel is again.", 540, 1535);
+      ctx.font = '800 36px "Space Grotesk", sans-serif';
+      ctx.fillText('Track Your Rider Live Like Bolt!', 540, 1472);
+      ctx.fillStyle = '#34d399';
+      ctx.font = '600 27px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Send the tracking link straight to your buyer.', 540, 1528);
 
       ctx.restore();
     }
 
-    // SCENE 4: Verified Riders & Cargo Box Protection
-    function renderScene4(t) {
+    // SCENE 4 (19.5–25.5s): Real Customer Doorstep Delivery & Trust
+    function renderScene4(t, sceneAlpha = 1) {
+      const p = clamp01(t / 6.0);
       ctx.save();
+      ctx.globalAlpha = clamp01(sceneAlpha);
+
+      // Full-bleed happy Abuja customer receiving parcel at gate
+      drawCoverKenBurns(assets.customerDelivery, 1.02, 1.12, -20, 20, 0, -20, p, 1);
+      drawScrim(0.55, 0.12, 0.94);
+
       ctx.textAlign = 'center';
-
+      const headSlide = easeOutCubic(t / 0.5);
       ctx.fillStyle = '#fbbf24';
-      ctx.font = '900 64px "Space Grotesk", sans-serif';
-      ctx.fillText("SAFE & VERIFIED", 540, 350);
+      ctx.font = '900 66px "Space Grotesk", sans-serif';
+      ctx.fillText('HAPPY CUSTOMERS', 540, 295 + (1 - headSlide) * 30);
       ctx.fillStyle = '#f8fafc';
-      ctx.font = '600 32px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText("Your packages handled with extreme care", 540, 415);
+      ctx.font = '700 30px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Delivered fast, intact & right to their gate', 540, 352 + (1 - headSlide) * 30);
 
-      // Cargo Box Image Container
-      const imgY = 480;
-      const imgW = 920;
-      const imgH = 680;
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.roundRect(80, imgY, imgW, imgH, 36);
-      ctx.clip();
-      if (assets.boxMockup.complete && assets.boxMockup.naturalWidth > 0) {
-        ctx.drawImage(assets.boxMockup, 80, imgY, imgW, imgH);
-      } else {
-        ctx.fillStyle = '#1e293b';
-        ctx.fillRect(80, imgY, imgW, imgH);
-      }
-      ctx.restore();
-
-      ctx.strokeStyle = '#fbbf24';
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.roundRect(80, imgY, imgW, imgH, 36);
-      ctx.stroke();
-
-      // Feature Bullets
+      // Animated Trust Pills in Lower Third (keeping faces clear!)
       const features = [
-        "🛡️ 100% Police & Identity Verified Riders",
-        "📦 Heavy-Duty Shockproof Dispatch Boxes",
-        "🌧️ Weatherproof Sealed Waterproof Cargo",
-        "⚡ Rapid Same-Day & Express Dispatch"
+        '🛡️ Identity & Licence Verified Riders',
+        '📦 Heavy-Duty Weatherproof Cargo Box',
+        '⚡ Same-Day Express Across Abuja'
       ];
 
       features.forEach((feat, i) => {
-        const boxY = 1200 + (i * 90);
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.95)';
-        ctx.beginPath();
-        ctx.roundRect(100, boxY, 880, 75, 20);
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
-        ctx.stroke();
-
+        const enter = easeOutCubic((t - i * 0.4) / 0.45);
+        if (enter <= 0) return;
+        const boxY = 1285 + (i * 118);
+        const slideX = (1 - enter) * 120;
+        ctx.save();
+        ctx.globalAlpha *= enter;
+        drawGlassCard(88 + slideX, boxY, 904, 92, 24, 'rgba(251, 191, 36, 0.45)', 'rgba(2, 6, 23, 0.84)');
         ctx.textAlign = 'left';
         ctx.fillStyle = '#ffffff';
-        ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(feat, 140, boxY + 48);
+        ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(feat, 132 + slideX, boxY + 58);
+        ctx.restore();
       });
+
+      // Bottom tagline
+      ctx.fillStyle = '#34d399';
+      ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Your Package. Our Priority.', 540, 1710);
 
       ctx.restore();
     }
 
-    // SCENE 5: Grand Call to Action (CTA)
-    function renderScene5(t) {
+    // SCENE 5 (25.5–32s): Grand Call to Action (CTA)
+    function renderScene5(t, sceneAlpha = 1) {
+      const p = clamp01(t / 6.5);
       ctx.save();
+      ctx.globalAlpha = clamp01(sceneAlpha);
+
+      // Branded FM XPRESS fleet photo subtly blended behind CTA
+      drawCoverKenBurns(assets.threeBikes, 1.0, 1.08, 0, 0, 0, -20, p, 0.32);
+      drawScrim(0.72, 0.65, 0.94);
+
       ctx.textAlign = 'center';
 
       const phone = document.getElementById('customPhone')?.value || '0903 686 9830';
@@ -813,76 +862,69 @@
       const webUrl = document.getElementById('customUrl')?.value || 'fmxpress.tekvolutionhq.com';
 
       // Pulsing Emblem
-      const emblemSize = 180 + Math.sin(t * 4) * 10;
+      const emblemSize = 175 + Math.sin(t * 4) * 8;
       if (assets.badgeLogo.complete && assets.badgeLogo.naturalWidth > 0) {
-        ctx.drawImage(assets.badgeLogo, 540 - emblemSize/2, 340 - emblemSize/2, emblemSize, emblemSize);
+        ctx.drawImage(assets.badgeLogo, 540 - emblemSize/2, 345 - emblemSize/2, emblemSize, emblemSize);
       }
 
       // Title
       ctx.fillStyle = '#ffffff';
       ctx.font = '900 68px "Space Grotesk", sans-serif';
-      ctx.fillText("SAVE OUR NUMBER", 540, 520);
-      ctx.fillStyle = '#10b981';
+      ctx.fillText('SAVE OUR NUMBER', 540, 520);
+      ctx.fillStyle = '#34d399';
       ctx.font = '900 62px "Space Grotesk", sans-serif';
-      ctx.fillText("BOOK ON WHATSAPP", 540, 595);
+      ctx.fillText('BOOK ON WHATSAPP', 540, 595);
 
       // Huge WhatsApp Number Badge
       const badgeY = 670;
       ctx.fillStyle = '#065f46';
       ctx.beginPath();
-      ctx.roundRect(100, badgeY, 880, 200, 36);
+      ctx.roundRect(92, badgeY, 896, 205, 36);
       ctx.fill();
       ctx.strokeStyle = '#34d399';
       ctx.lineWidth = 6;
       ctx.stroke();
 
       ctx.fillStyle = '#a7f3d0';
-      ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText("💬 WHATSAPP DISPATCH LINE:", 540, badgeY + 60);
+      ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('💬 WHATSAPP DISPATCH LINE:', 540, badgeY + 58);
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = '900 82px "Space Grotesk", sans-serif';
-      ctx.fillText(phone, 540, badgeY + 155);
+      ctx.font = '900 84px "Space Grotesk", sans-serif';
+      ctx.fillText(phone, 540, badgeY + 158);
 
       // Locations Served Card
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
-      ctx.beginPath();
-      ctx.roundRect(100, 930, 880, 260, 32);
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
-      ctx.stroke();
-
+      drawGlassCard(92, 935, 896, 255, 32, 'rgba(255,255,255,0.18)', 'rgba(2, 6, 23, 0.85)');
       ctx.fillStyle = '#38bdf8';
-      ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText("📍 AREAS COVERED:", 540, 990);
+      ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('📍 AREAS COVERED:', 540, 995);
 
       ctx.fillStyle = '#f8fafc';
       ctx.font = '700 34px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText("KUBWA • WUSE • MAITAMA", 540, 1055);
-      ctx.fillText("GARKI • GWARINPA • JABI • AIRPORT RD", 540, 1115);
+      ctx.fillText('KUBWA • WUSE • MAITAMA', 540, 1058);
+      ctx.fillText('GARKI • GWARINPA • JABI • AIRPORT RD', 540, 1116);
       ctx.fillStyle = '#94a3b8';
-      ctx.font = '500 28px "Plus Jakarta Sans", sans-serif';
+      ctx.font = '600 26px "Plus Jakarta Sans", sans-serif';
       ctx.fillText(district, 540, 1165);
 
       // Website Banner
-      ctx.fillStyle = 'rgba(16, 185, 129, 0.15)';
-      ctx.beginPath();
-      ctx.roundRect(100, 1240, 880, 130, 28);
-      ctx.fill();
-      ctx.strokeStyle = '#10b981';
-      ctx.stroke();
-
-      ctx.fillStyle = '#10b981';
-      ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText("🌐 ESTIMATE ROUTE & PRICE ONLINE:", 540, 1295);
+      drawGlassCard(92, 1240, 896, 136, 28, '#10b981', 'rgba(16, 185, 129, 0.16)');
+      ctx.fillStyle = '#34d399';
+      ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('🌐 ESTIMATE PRICE & TRACK LIVE:', 540, 1295);
       ctx.fillStyle = '#ffffff';
       ctx.font = '900 40px "Space Grotesk", sans-serif';
-      ctx.fillText(webUrl, 540, 1345);
+      ctx.fillText(webUrl, 540, 1348);
 
       // Final Punchline
+      const pulse = 1 + Math.sin(t * 5) * 0.03;
+      ctx.save();
+      ctx.translate(540, 1495);
+      ctx.scale(pulse, pulse);
       ctx.fillStyle = '#fbbf24';
-      ctx.font = '900 42px "Space Grotesk", sans-serif';
-      ctx.fillText("SEND 'HI' ON WHATSAPP TODAY!", 540, 1500);
+      ctx.font = '900 44px "Space Grotesk", sans-serif';
+      ctx.fillText("SEND 'HI' ON WHATSAPP TODAY!", 0, 0);
+      ctx.restore();
 
       ctx.restore();
     }
@@ -898,8 +940,8 @@
 
         // Sound triggers on scene transitions
         if (currentTime >= 6.0 && currentTime - delta < 6.0) playWhoosh(audioCtx ? audioCtx.currentTime : 0);
-        if (currentTime >= 12.0 && currentTime - delta < 12.0) playRadarPing(audioCtx ? audioCtx.currentTime : 0);
-        if (currentTime >= 20.0 && currentTime - delta < 20.0) playWhoosh(audioCtx ? audioCtx.currentTime : 0);
+        if (currentTime >= 12.5 && currentTime - delta < 12.5) playRadarPing(audioCtx ? audioCtx.currentTime : 0);
+        if (currentTime >= 19.5 && currentTime - delta < 19.5) playWhoosh(audioCtx ? audioCtx.currentTime : 0);
         if (currentTime >= 25.5 && currentTime - delta < 25.5) playKick(audioCtx ? audioCtx.currentTime : 0);
 
         // Beat generator during playback
