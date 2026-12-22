@@ -285,69 +285,216 @@
       assets.badgeLogo.src = '/images/fmxpress_logo_all_white.png';
     };
 
-    // --- Web Audio Synthesizer for Dynamic Promo Beats ---
+    // --- Warm Afrobeat / Amapiano Commercial Groove Synthesizer (112 BPM) ---
     let audioCtx = null;
     let audioDest = null;
-    let beatInterval = null;
+    let masterBus = null;
+    let delayBus = null;
+    let noiseBuffer = null;
+    let lastAudioStep = -1;
+
+    const BPM = 112;
+    const STEP_DUR = 60 / BPM / 4; // 16th-note duration (~0.1339s)
+
+    // Warm 4-bar progression: Cmaj9 -> Am9 -> Fmaj9 -> G6
+    const CHORDS = [
+      { bass: 65.41, notes: [261.63, 329.63, 392.00, 493.88, 587.33], melody: [523.25, 659.25, 587.33, 783.99] },
+      { bass: 55.00, notes: [220.00, 261.63, 329.63, 392.00, 493.88], melody: [493.88, 523.25, 659.25, 587.33] },
+      { bass: 87.31, notes: [174.61, 220.00, 261.63, 329.63, 392.00], melody: [440.00, 523.25, 659.25, 587.33] },
+      { bass: 98.00, notes: [196.00, 246.94, 293.66, 329.63, 392.00], melody: [493.88, 587.33, 659.25, 783.99] }
+    ];
 
     function initAudio() {
-      if (audioCtx) return;
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-      audioCtx = new AudioContext();
-      audioDest = audioCtx.createMediaStreamDestination();
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+        audioDest = audioCtx.createMediaStreamDestination();
+
+        // Master compressor + warm gain
+        const comp = audioCtx.createDynamicsCompressor();
+        comp.threshold.value = -14;
+        comp.knee.value = 18;
+        comp.ratio.value = 4;
+        comp.attack.value = 0.005;
+        comp.release.value = 0.15;
+
+        masterBus = audioCtx.createGain();
+        masterBus.gain.value = 0.82;
+        masterBus.connect(comp);
+        comp.connect(audioCtx.destination);
+        comp.connect(audioDest);
+
+        // Warm stereo-style echo bus for chords & melody
+        delayBus = audioCtx.createDelay(1.0);
+        delayBus.delayTime.value = STEP_DUR * 3; // dotted-8th groove echo
+        const delayFilter = audioCtx.createBiquadFilter();
+        delayFilter.type = 'lowpass';
+        delayFilter.frequency.value = 1800;
+        const delayFeedback = audioCtx.createGain();
+        delayFeedback.gain.value = 0.25;
+        const delayWet = audioCtx.createGain();
+        delayWet.gain.value = 0.22;
+
+        delayBus.connect(delayFilter);
+        delayFilter.connect(delayFeedback);
+        delayFeedback.connect(delayBus);
+        delayFilter.connect(delayWet);
+        delayWet.connect(masterBus);
+
+        // Pre-build soft white noise buffer for shakers
+        const len = Math.floor(audioCtx.sampleRate * 0.15);
+        noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
     }
 
-    function playKick(time) {
+    function playSoftKick(t) {
       if (!audioCtx || !audioEnabled) return;
-      try {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.frequency.setValueAtTime(140, time);
-        osc.frequency.exponentialRampToValueAtTime(32, time + 0.12);
-        gain.gain.setValueAtTime(0.8, time);
-        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.15);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        if (audioDest) gain.connect(audioDest);
-        osc.start(time);
-        osc.stop(time + 0.16);
-      } catch(_) {}
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(110, t);
+      osc.frequency.exponentialRampToValueAtTime(48, t + 0.09);
+      gain.gain.setValueAtTime(0.55, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+      osc.connect(gain);
+      gain.connect(masterBus);
+      osc.start(t);
+      osc.stop(t + 0.2);
     }
 
-    function playRadarPing(time) {
+    function playLogBass(freq, t, accent = 1.0) {
       if (!audioCtx || !audioEnabled) return;
-      try {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(1200, time);
-        osc.frequency.exponentialRampToValueAtTime(800, time + 0.3);
-        gain.gain.setValueAtTime(0.3, time);
-        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.4);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        if (audioDest) gain.connect(audioDest);
-        osc.start(time);
-        osc.stop(time + 0.45);
-      } catch(_) {}
+      const osc = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq * 1.4, t);
+      osc.frequency.exponentialRampToValueAtTime(freq, t + 0.045);
+      filter.type = 'lowpass';
+      filter.frequency.value = 420;
+      gain.gain.setValueAtTime(0.42 * accent, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterBus);
+      osc.start(t);
+      osc.stop(t + 0.26);
     }
 
-    function playWhoosh(time) {
+    function playAfroRim(t) {
       if (!audioCtx || !audioEnabled) return;
-      try {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(840, t);
+      osc.frequency.exponentialRampToValueAtTime(340, t + 0.035);
+      gain.gain.setValueAtTime(0.18, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.055);
+      osc.connect(gain);
+      gain.connect(masterBus);
+      osc.start(t);
+      osc.stop(t + 0.065);
+    }
+
+    function playShaker(t, accent = 0.06) {
+      if (!audioCtx || !audioEnabled || !noiseBuffer) return;
+      const src = audioCtx.createBufferSource();
+      src.buffer = noiseBuffer;
+      const hp = audioCtx.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.value = 5500;
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(accent, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+      src.connect(hp);
+      hp.connect(gain);
+      gain.connect(masterBus);
+      src.start(t);
+      src.stop(t + 0.055);
+    }
+
+    function playWarmChord(notes, t, dur = 1.4, vol = 0.075) {
+      if (!audioCtx || !audioEnabled) return;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1600, t);
+      filter.frequency.exponentialRampToValueAtTime(750, t + dur);
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.001, t);
+      gain.gain.linearRampToValueAtTime(vol, t + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+
+      filter.connect(gain);
+      gain.connect(masterBus);
+      if (delayBus) gain.connect(delayBus);
+
+      notes.forEach((freq, idx) => {
         const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(200, time);
-        osc.frequency.exponentialRampToValueAtTime(800, time + 0.25);
-        gain.gain.setValueAtTime(0.2, time);
-        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.3);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        if (audioDest) gain.connect(audioDest);
-        osc.start(time);
-        osc.stop(time + 0.32);
-      } catch(_) {}
+        osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(freq, t);
+        osc.connect(filter);
+        osc.start(t);
+        osc.stop(t + dur + 0.05);
+      });
+    }
+
+    function playMarimbaNote(freq, t, vol = 0.11) {
+      if (!audioCtx || !audioEnabled) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.001, t);
+      gain.gain.linearRampToValueAtTime(vol, t + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+      osc.connect(gain);
+      gain.connect(masterBus);
+      if (delayBus) gain.connect(delayBus);
+      osc.start(t);
+      osc.stop(t + 0.3);
+    }
+
+    function playTransitionSparkle(t) {
+      if (!audioCtx || !audioEnabled) return;
+      const sparkleNotes = [523.25, 659.25, 783.99, 1046.50];
+      sparkleNotes.forEach((f, i) => playMarimbaNote(f, t + i * 0.055, 0.075));
+    }
+
+    function triggerGrooveStep(step) {
+      if (!audioCtx || !audioEnabled) return;
+      const t = audioCtx.currentTime + 0.01;
+      const bar = Math.floor(step / 16) % CHORDS.length;
+      const s = step % 16;
+      const chord = CHORDS[bar];
+
+      // 1. Warm four-on-the-floor kick
+      if (s === 0 || s === 4 || s === 8 || s === 12) playSoftKick(t);
+
+      // 2. Afrobeat 3-3-2 rimshot bounce
+      if (s === 3 || s === 6 || s === 10 || s === 14) playAfroRim(t);
+
+      // 3. Log-drum sub-bass bounce
+      if (s === 0) playLogBass(chord.bass, t, 1.0);
+      if (s === 6 || s === 10) playLogBass(chord.bass * 1.5, t, 0.65);
+      if (s === 12) playLogBass(chord.bass, t, 0.85);
+
+      // 4. Warm Rhodes chord pad on beat 1 + gentle syncopated stab
+      if (s === 0) playWarmChord(chord.notes, t, STEP_DUR * 12, 0.075);
+      if (s === 10) playWarmChord(chord.notes, t, STEP_DUR * 4, 0.045);
+
+      // 5. Light Afrobeat shaker
+      if (s % 2 === 0) playShaker(t, s % 4 === 2 ? 0.055 : 0.03);
+
+      // 6. Catchy marimba melody hook
+      if (s === 2) playMarimbaNote(chord.melody[0], t, 0.09);
+      if (s === 5) playMarimbaNote(chord.melody[1], t, 0.085);
+      if (s === 9) playMarimbaNote(chord.melody[2], t, 0.095);
+      if (s === 13) playMarimbaNote(chord.melody[3], t, 0.085);
     }
 
     // --- Particle Field Engine ---
@@ -938,15 +1085,17 @@
       if (isPlaying) {
         currentTime += delta;
 
-        // Sound triggers on scene transitions
-        if (currentTime >= 6.0 && currentTime - delta < 6.0) playWhoosh(audioCtx ? audioCtx.currentTime : 0);
-        if (currentTime >= 12.5 && currentTime - delta < 12.5) playRadarPing(audioCtx ? audioCtx.currentTime : 0);
-        if (currentTime >= 19.5 && currentTime - delta < 19.5) playWhoosh(audioCtx ? audioCtx.currentTime : 0);
-        if (currentTime >= 25.5 && currentTime - delta < 25.5) playKick(audioCtx ? audioCtx.currentTime : 0);
+        // Smooth pentatonic sparkle on scene transitions
+        if (currentTime >= 6.0 && currentTime - delta < 6.0) playTransitionSparkle(audioCtx ? audioCtx.currentTime : 0);
+        if (currentTime >= 12.5 && currentTime - delta < 12.5) playTransitionSparkle(audioCtx ? audioCtx.currentTime : 0);
+        if (currentTime >= 19.5 && currentTime - delta < 19.5) playTransitionSparkle(audioCtx ? audioCtx.currentTime : 0);
+        if (currentTime >= 25.5 && currentTime - delta < 25.5) playTransitionSparkle(audioCtx ? audioCtx.currentTime : 0);
 
-        // Beat generator during playback
-        if (Math.floor(currentTime * 2) !== Math.floor((currentTime - delta) * 2)) {
-          playKick(audioCtx ? audioCtx.currentTime : 0);
+        // 16th-note Afrobeat/Amapiano groove sequencer
+        const stepNow = Math.floor(currentTime / STEP_DUR);
+        if (stepNow !== lastAudioStep) {
+          lastAudioStep = stepNow;
+          triggerGrooveStep(stepNow);
         }
 
         if (currentTime >= DURATION) {
@@ -996,6 +1145,7 @@
 
     function restartVideo() {
       currentTime = 0;
+      lastAudioStep = -1;
       lastTimestamp = null;
       renderFrame(0);
       updateControlsUI();
@@ -1004,6 +1154,7 @@
 
     function seekTo(sec) {
       currentTime = sec;
+      lastAudioStep = Math.floor(sec / STEP_DUR) - 1;
       renderFrame(currentTime);
       updateControlsUI();
     }
@@ -1034,6 +1185,7 @@
       isRecording = true;
       isPlaying = true;
       currentTime = 0;
+      lastAudioStep = -1;
       lastTimestamp = null;
       recordedChunks = [];
 
