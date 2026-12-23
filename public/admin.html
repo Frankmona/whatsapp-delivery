@@ -1412,31 +1412,52 @@
 
     // --- Orders Handling ---
     async function fetchOrders() {
+      const tbody = document.getElementById('orders-table');
       try {
         const res = await authFetch('/api/orders');
-        allOrders = await res.json();
+        const data = await res.json();
+
+        if (!res.ok || !Array.isArray(data)) {
+          throw new Error((data && data.error) || 'Failed to load orders from database');
+        }
+
+        allOrders = data;
 
         // Sound Chime Alert on newly arrived paid orders
-        if (Array.isArray(allOrders)) {
-          let hasNewPaidOrder = false;
-          allOrders.forEach(o => {
-            if (o.status === 'paid') {
-              if (!isFirstOrdersLoad && !knownPaidOrderIds.has(o.id)) {
-                hasNewPaidOrder = true;
-              }
-              knownPaidOrderIds.add(o.id);
+        let hasNewPaidOrder = false;
+        allOrders.forEach(o => {
+          if (o.status === 'paid') {
+            if (!isFirstOrdersLoad && !knownPaidOrderIds.has(o.id)) {
+              hasNewPaidOrder = true;
             }
-          });
-
-          if (hasNewPaidOrder) {
-            playDispatchChime();
+            knownPaidOrderIds.add(o.id);
           }
-          isFirstOrdersLoad = false;
+        });
+
+        if (hasNewPaidOrder) {
+          playDispatchChime();
         }
+        isFirstOrdersLoad = false;
 
         renderOrders();
       } catch (err) {
         console.error('Error fetching orders:', err);
+        if (tbody) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="6" class="py-12 text-center">
+                <div class="inline-flex flex-col items-center gap-2 text-rose-400">
+                  <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+                  <p class="font-bold text-sm">Could not load orders (Database unreachable)</p>
+                  <p class="text-xs text-slate-400 max-w-md">${err.message || 'Check your Supabase project status or network connection.'}</p>
+                  <button onclick="fetchOrders()" class="mt-2 px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 transition">
+                    <i class="fa-solid fa-rotate mr-1"></i> Retry
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }
       }
     }
 
@@ -1568,13 +1589,34 @@
 
     // --- Fleet Management ---
     async function fetchRiders() {
+      const grid = document.getElementById('fleet-grid');
       try {
         const res = await authFetch('/api/riders');
-        allRiders = await res.json();
+        const data = await res.json();
+
+        if (!res.ok || !Array.isArray(data)) {
+          throw new Error((data && data.error) || 'Failed to load dispatch fleet from database');
+        }
+
+        allRiders = data;
         updateFleetKPIs();
         renderFleetGrid();
       } catch (err) {
         console.error('Error fetching riders:', err);
+        if (grid) {
+          grid.innerHTML = `
+            <div class="col-span-full py-12 text-center bg-slate-900/50 rounded-2xl border border-rose-500/30">
+              <div class="inline-flex flex-col items-center gap-2 text-rose-400">
+                <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+                <p class="font-bold text-sm">Could not load dispatch fleet (Database unreachable)</p>
+                <p class="text-xs text-slate-400 max-w-md">${err.message || 'Check your Supabase project status or network connection.'}</p>
+                <button onclick="fetchRiders()" class="mt-2 px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 transition">
+                  <i class="fa-solid fa-rotate mr-1"></i> Retry
+                </button>
+              </div>
+            </div>
+          `;
+        }
       }
     }
 
